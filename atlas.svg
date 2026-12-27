@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2805 3840" aria-label="Approximate outline of Leonida, not a road map">
+<defs><pattern id="grid" width="290" height="290" patternUnits="userSpaceOnUse"><path d="M290 0H0V290" fill="none" stroke="#81d3c5" stroke-opacity=".2" stroke-width="3"/></pattern></defs>
+<path fill="#0d3338" d="M0 0h2805v3840H0z"/><path fill="url(#grid)" d="M0 0h2805v3840H0z"/>
+<g fill="#235155" stroke="#6cad95" stroke-width="7" stroke-linejoin="round"><path d="M1130 600l145-133 162 25 134-86 143 119 100 72 77 163 79 156 46 159 99 108-43 133 102 142 6 142-88 139 16 179-87 111-5 253-145 149-35 197-146 131-79 166-130 103-187-50-110-132-186-56-108-187-161-149-23-191-62-102 21-220-91-163 44-182 103-117 21-165 99-137 145-93 31-123 79-198 131-94z"/><path d="M2185 1600l124 65 155 226-22 172 49 162-65 216-88-71 41-170-47-132 21-155-138-111zM854 1003l-186 43-150 133 142 109 137-33 113-112zM556 1530l112 7-11 110-128 100-89-165zM1790 2750l42 48-26 144-95 61-104 173-160 116-172 53-112-23-191 87-158-11-97-129 43-102 129 20 57 107 136 29 99-61 136 5 88-67 81-131 58-67 109-81zM631 3105l-43 113-117 7 28-123 70-52z"/></g>
+<g fill="none" stroke="#84c3ad" stroke-opacity=".22" stroke-width="8"><path d="M1030 960l905-31M913 1210l442 108 760-77M687 1690l532 63 445-202 507 95M886 2163l579-108 526 212M1114 2570l451-87 308-66"/></g>
+<g fill="#94c4c0" font-family="monospace" font-size="50" letter-spacing="7"><text x="165" y="235">LEONIDA / AREA SKETCH</text><text x="165" y="3555">SCHEMATIC · NOT FOR EXACT PINS</text><text x="2230" y="1150">ATLANTIC</text><text x="186" y="2240">GULF</text></g>
+<path fill="#efc7a2" d="m2465 226 39 113-39-22-39 22z"/><text x="2449" y="204" fill="#efc7a2" font-size="48" font-family="monospace">N</text>
+</svg>
