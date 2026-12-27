@@ -1,7 +1,7 @@
-const key = 'leonida-house-log-shell-8e5247472795ef1d';
+const key = 'leonida-house-log-shell-7d631f3e7e8240e8';
 const base = new URL(self.registration.scope);
 const url = file => new URL(file,base).href;
-const files = new Set(["assets/index-CDiUBtXb.css","assets/index-xVcBKu3F.js","index.html","atlas.svg","icon-192.png","icon-512.png","manifest.webmanifest"].map(url));
+const files = new Set(["assets/index-CDiUBtXb.css","assets/index-KUbE7B8S.js","index.html","andrea-192.png","andrea-512.png","andrea-icon.svg","atlas.svg","manifest.webmanifest"].map(url));
 const entry = url('index.html');
 const poster='https://www.rockstargames.com/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg';
 const artCache='leonida-official-map-v1';
