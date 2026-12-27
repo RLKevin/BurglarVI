@@ -21,8 +21,9 @@
     map.fitBounds(coords,{padding:[40,45],maxZoom:1.55,animate:false});
   }
   function reset(){
+    map.stop();
     if(region)fit(region.places);
-    else map.fitBounds(bounds,{animate:false});
+    else map.setView(bounds.getCenter(),overviewZoom,{animate:false,reset:true});
   }
   function syncZoom(){
     level=2**(map.getZoom()-overviewZoom);
@@ -35,6 +36,21 @@
   function layoutLabels(){
     const pins=[...host.querySelectorAll('.pin.neighborhood')];
     const view=host.getBoundingClientRect();
+    const anchors=pins.map(pin=>{const box=pin.parentElement.getBoundingClientRect();return [box.left+16,box.top+16];});
+    const taken=[];
+    const offsets=[[0,0],...Array.from({length:24},(_,i)=>{
+      const distance=8+8*Math.floor(i/8), angle=(i%8)*Math.PI/4;
+      return [Math.cos(angle)*distance,Math.sin(angle)*distance];
+    })];
+    for(const [i,pin] of pins.entries()){
+      const [x,y]=anchors[i];
+      const [dx,dy]=offsets.find(([dx,dy])=>taken.every(([u,v])=>Math.hypot(u-x-dx,v-y-dy)>=24)
+        && anchors.every(([u,v],j)=>j<=i || Math.hypot(u-x-dx,v-y-dy)>=18))||offsets[0];
+      taken.push([x+dx,y+dy]);
+      pin.style.translate=`${dx}px ${dy}px`;
+      pin.style.setProperty('--leader-length',`${Math.hypot(dx,dy)}px`);
+      pin.style.setProperty('--leader-angle',`${Math.atan2(-dy,-dx)}rad`);
+    }
     const used=pins.map(pin=>pin.querySelector('.pin-dot').getBoundingClientRect());
     for(const pin of pins){
       const label=pin.querySelector('.pin-label');
@@ -83,7 +99,7 @@
     layer.clearLayers();
     for(const [index,item] of items.entries()){
       const cleared=region?done.has(item.id):summarize(item.places,done).done===item.places.length;
-      const active=selected===item;
+      const active=selected?.id===item.id;
       const b=document.createElement('button');b.type='button';b.className=`pin ${region?'neighborhood':'region'}${active?' selected':''}${cleared?' cleared':''}`;
       b.setAttribute('aria-label',region?`Select ${item.name} on the map`:`Explore ${item.name}`);
       if(region)b.setAttribute('aria-pressed',String(active));

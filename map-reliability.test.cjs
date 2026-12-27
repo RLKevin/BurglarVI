@@ -8,6 +8,20 @@ const assert=require('node:assert/strict');
  await page.route('https://www.rockstargames.com/**',r=>{remoteArtwork++;return r.abort();});
  await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/leonida-house-log/');
  await page.getByText('Offline sketch · map unavailable').waitFor();
+ let total=0;
+ for(const name of ['Lummox County','Port Gellhorn','Kelly County','Leonard County','Mariana County','Leonida Keys','Vice-Dale County']){
+  const regionPin=page.getByRole('button',{name:`Explore ${name}`,exact:true});
+  await regionPin.tap().catch(async error=>{
+   const detail=await regionPin.evaluate(el=>{const r=el.getBoundingClientRect(),m=document.querySelector('#mapview');return {r:r.toJSON(),map:m.getBoundingClientRect().toJSON(),scroll:[m.scrollLeft,m.scrollTop],hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,200)};});
+   console.error(detail);throw error;
+  });
+  const pins=page.getByRole('button',{name:/Select .+ on the map/});
+  total+=await pins.count();
+  const misses=await pins.evaluateAll(elements=>elements.filter(e=>{ const r=e.getBoundingClientRect();return !e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}).map(e=>e.getAttribute('aria-label')));
+  assert.deepEqual(misses,[],`Every pin can be tapped in ${name}`);
+  await page.getByRole('button',{name:'All Leonida',exact:true}).tap();
+ }
+ assert.equal(total,76);
  await page.getByRole('button',{name:'Explore Vice-Dale County',exact:true}).tap();
  const markers=page.getByRole('button',{name:/Select .+ on the map/});
  assert.ok(await markers.count()>7);

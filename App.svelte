@@ -7,13 +7,15 @@
  let installEvent, help, heading;
  let selection=$state(null), toggleButton=$state(null);
  let installed=$state(false);
+ let query=$state('');
+ const matches=$derived(query.trim()?regions.flatMap(r=>r.places.filter(p=>p.name.toLowerCase().includes(query.trim().toLowerCase())).map(p=>({p,r}))):[]);
  const summary=$derived(summarize(region?.places||allPlaces,done));
  onMount(()=>{
   try {done=readProgress(localStorage.getItem(progressKey));}catch{status='Browser storage is unavailable.';}
   installed=matchMedia('(display-mode: standalone)').matches||Boolean(navigator.standalone);
  });
  async function pickRegion(value,keyboard){
-  region=value;selected=null;
+  region=value;selected=null;query='';
   if(keyboard){await tick();heading?.focus();}
  }
  async function pickPlace(value,keyboard){
@@ -21,6 +23,7 @@
   if(keyboard)toggleButton?.focus();
   else if(matchMedia('(max-width:735px)').matches)selection?.scrollIntoView({block:'nearest'});
  }
+ function pickMatch(place,area,keyboard){region=area;query='';return pickPlace(place,keyboard);}
  function toggle(){
   const next=new Set(done);if(next.has(selected.id))next.delete(selected.id);else next.add(selected.id);done=next;
   try {localStorage.setItem(progressKey,JSON.stringify([...next]));status='Progress saved on this device.';}
@@ -38,17 +41,24 @@
  <section class="roster" aria-labelledby="roster-title">
   <div class="panelhead"><div><div class="eyebrow">02 / PROGRESS</div><h2 id="roster-title" tabindex="-1" bind:this={heading}>Neighborhoods</h2></div></div>
   <div class="tracker"><div><strong id="progressText">{summary.done} / {summary.total}</strong><span> cleared</span></div><progress max={summary.total} value={summary.done} aria-label="Neighborhood progress"></progress></div>
+  <div class="area-search"><label for="area-search">Find a neighborhood or area</label><input id="area-search" type="search" placeholder="e.g. Leaf Links" bind:value={query}/></div>
   {#if selected}
    <div class="selection" bind:this={selection}><div><h3>{selected.name}</h3><small>{done.has(selected.id)?'Cleared':'Not cleared'}</small></div>
     <button type="button" class="accent" bind:this={toggleButton} onclick={toggle} aria-label={`Mark ${selected.name} ${done.has(selected.id)?'not cleared':'cleared'}`}>{done.has(selected.id)?'Undo':'Mark cleared'}</button>
    </div>
   {/if}
-  <p class="hint">{region?'Tap a neighborhood on the map or in this list.':'Tap a region to zoom in and see its neighborhoods.'}</p>
+  <p class="hint">{query.trim()?(matches.length?'Matching areas across Leonida':'No areas match that name.'):region?'Tap an area on the map or in this list.':'Tap a region to zoom in and see its areas.'}</p>
   <div class="places">
+  {#if query.trim()}
+   {#each matches as {p,r} (p.id)}
+    <button type="button" class="place-row" onclick={(e)=>pickMatch(p,r,e.detail===0)}><span>{p.name}</span><span>{r.name}</span></button>
+   {/each}
+  {:else}
    {#each (region?.places||regions) as item (item.id)}
     {const count=$derived(region?null:summarize(item.places,done))}
-    <button type="button" class="place-row" aria-pressed={region?selected===item:undefined} onclick={(e)=>region?pickPlace(item,e.detail===0):pickRegion(item,e.detail===0)}><span>{item.name}</span><span>{count?`${count.done} / ${count.total}`:done.has(item.id)?'✓ Cleared':'To do'}</span></button>
+    <button type="button" class="place-row" aria-pressed={region?selected?.id===item.id:undefined} onclick={(e)=>region?pickPlace(item,e.detail===0):pickRegion(item,e.detail===0)}><span>{item.name}</span><span>{count?`${count.done} / ${count.total}`:done.has(item.id)?'✓ Cleared':'To do'}</span></button>
    {/each}
+  {/if}
   </div>
   <p class="footnote" role="status">{status}</p>
  </section>

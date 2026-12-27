@@ -41,7 +41,7 @@ assert.ok(await width()>initial);
 await page.getByRole('button',{name:'Select Key Lento on the map',exact:true}).click();
 await page.getByRole('heading',{name:'Key Lento',exact:true}).waitFor();
 await page.getByRole('button',{name:'Mark Key Lento cleared',exact:true}).click();
-assert.match(await page.locator('#progressText').textContent(),/^1 \/ 2$/);
+assert.match(await page.locator('#progressText').textContent(),/^1 \/ 9$/);
 assert.equal(await page.getByRole('button',{name:/add house|place pin/i}).count(),0);
 assert.equal(await page.evaluate(()=>localStorage.getItem('leonida-house-log.v1')),'original house data');
 await page.evaluate(()=>navigator.serviceWorker.ready);

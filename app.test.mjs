@@ -10,7 +10,16 @@ test('map destinations use unique ids and normalized atlas positions',()=>{
 });
 test('saved checkoffs count only within the selected set',()=>{
  const done=readProgress('["key-lento","little-cuba"]');
- assert.deepEqual(summarize(regions.find(r=>r.id==='keys').places,done),{done:1,total:2});
+ const keys=regions.find(r=>r.id==='keys').places;
+ assert.deepEqual(summarize(keys,done),{done:1,total:keys.length});
+});
+test('named map areas include Leaf Links without changing saved IDs',()=>{
+ const vice=regions.find(r=>r.id==='vice').places;
+ const leaf=vice.find(p=>p.id==='leaf-links');
+ assert.equal(leaf?.name,'Leaf Links');
+ assert.ok(leaf.x>77 && leaf.x<78 && leaf.y>41 && leaf.y<42);
+ assert.ok(['stockyard','bayside','salton','southside','port-vice-city'].every(id=>vice.some(p=>p.id===id)));
+ assert.deepEqual([...readProgress('["little-cuba","leaf-links"]')],['little-cuba','leaf-links']);
 });
 test('ignores unknown saved ids and does not infer a cleared neighborhood from old house data',()=>{
  assert.deepEqual([...readProgress('["key-lento","not-a-place","key-lento"]')],['key-lento']);
