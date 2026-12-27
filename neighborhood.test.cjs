@@ -7,7 +7,7 @@ const context=await browser.newContext({...devices['iPhone 13'],acceptDownloads:
 const page=await context.newPage(); page.setDefaultTimeout(4500);
 const errors=[]; page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(()=>localStorage.setItem('leonida-house-log.v1','original house data'));
-await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/leonida-house-log/');
+await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/BurglarVI/');
 const artwork=page.locator('#mapview .atlas-base');
 await artwork.waitFor();
 const width=()=>artwork.evaluate(el=>el.clientWidth);

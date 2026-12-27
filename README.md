@@ -1,4 +1,6 @@
-# Leonida House Log
+# BurglarVI
+
+Live app: [BurglarVI](https://rlkevin.github.io/BurglarVI/).
 
 An unofficial GTA VI neighborhood tracker built with Svelte 5, Vite, and Leaflet. Choose a region on the atlas to zoom in, then select a neighborhood and mark it cleared. You can also use the list. Pinch or use +/− to zoom, drag to move the map, and tap the zoom level to reset.
 

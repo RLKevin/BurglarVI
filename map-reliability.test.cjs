@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  let remoteArtwork=0;
  await page.route('https://www.rockstargames.com/**',r=>{remoteArtwork++;return r.abort();});
- await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/leonida-house-log/');
+ await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/BurglarVI/');
  await page.getByText('Offline sketch · map unavailable').waitFor();
  let total=0;
  for(const name of ['Lummox County','Port Gellhorn','Kelly County','Leonard County','Mariana County','Leonida Keys','Vice-Dale County']){

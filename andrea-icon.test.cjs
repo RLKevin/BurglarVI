@@ -2,7 +2,10 @@ const {chromium}=require(`${process.env.TMPDIR}/leonida-qa/node_modules/playwrig
 const assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch();try{
  const page=await browser.newPage();
- await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/leonida-house-log/');
+ const next=process.env.TEST_URL||'http://127.0.0.1:8766/BurglarVI/';
+ await page.goto(new URL('/leonida-house-log/',next).href,{waitUntil:'domcontentloaded'});
+ await page.evaluate(()=>localStorage.setItem('leonida-neighborhoods.v1','["sabal-palms"]'));
+ await page.goto(next);
  await page.locator('.brand img').evaluate(img=>img.decode());
  let urls=await page.evaluate(async()=>{
   const link=rel=>document.querySelector(`link[rel="${rel}"]`).href;
@@ -13,8 +16,12 @@ const assert=require('node:assert/strict');
    const img=new Image();img.src=src;await img.decode();
    return {src,width:img.naturalWidth,height:img.naturalHeight,purpose:icon.purpose};
   }));
-  return {icons, apple:link('apple-touch-icon'),fav:link('icon'),brand:document.querySelector('.brand img').src};
+  return {icons, name:manifest.name, shortName:manifest.short_name, apple:link('apple-touch-icon'),fav:link('icon'),brand:document.querySelector('.brand img').src};
  });
+ assert.equal(await page.title(),'BurglarVI');
+ assert.equal(await page.getByRole('heading',{name:'BurglarVI',exact:true}).count(),1);
+ assert.equal(urls.name,'BurglarVI');assert.equal(urls.shortName,'BurglarVI');
+ assert.match(await page.locator('#progressText').textContent(),/^1 \/ 152$/);
  assert.equal(urls.icons.length,2);
  const [small,large]=urls.icons;
  assert.match(small.src,/andrea-192\.png$/);assert.match(large.src,/andrea-512\.png$/);

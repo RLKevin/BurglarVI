@@ -41,7 +41,7 @@
  }
 </script>
 <svelte:window onbeforeinstallprompt={(event)=>{event.preventDefault();installEvent=event;}} onappinstalled={()=>installed=true}/>
-<header class="bar"><div class="brand"><img src={`${base}andrea-192.png`} width="40" height="40" alt=""><div><div class="eyebrow">GTA VI · UNOFFICIAL COMPANION</div><h1>Leonida House Log</h1></div></div>{#if !installed}<button type="button" class="quiet" onclick={install}>Install</button>{/if}</header>
+<header class="bar"><div class="brand"><img src={`${base}andrea-192.png`} width="40" height="40" alt=""><div><div class="eyebrow">GTA VI · UNOFFICIAL COMPANION</div><h1>BurglarVI</h1></div></div>{#if !installed}<button type="button" class="quiet" onclick={install}>Install</button>{/if}</header>
 <main class="layout">
  <Atlas {region} {kind} {selected} {done} onregion={pickRegion} onselect={pickPlace}/>
  <section class="roster" aria-labelledby="roster-title">
@@ -74,4 +74,4 @@
   <p class="footnote" role="status">{status}</p>
  </section>
 </main>
-<dialog bind:this={help}><div class="dialogbody"><header class="dialoghead"><h2>Install the log</h2><button type="button" aria-label="Close install help" onclick={()=>help?.close()}>×</button></header><p><strong>iPhone / iPad:</strong> open this site in Safari, tap Share, then Add to Home Screen.</p><p><strong>Android / desktop:</strong> open this site in Chrome or Edge, then look for Install app or Add to Home Screen in the browser menu.</p></div></dialog>
+<dialog bind:this={help}><div class="dialogbody"><header class="dialoghead"><h2>Install BurglarVI</h2><button type="button" aria-label="Close install help" onclick={()=>help?.close()}>×</button></header><p><strong>iPhone / iPad:</strong> open this site in Safari, tap Share, then Add to Home Screen.</p><p><strong>Android / desktop:</strong> open this site in Chrome or Edge, then look for Install app or Add to Home Screen in the browser menu.</p></div></dialog>

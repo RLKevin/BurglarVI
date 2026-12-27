@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
  const ctx=await browser.newContext({...devices['iPhone 13']});
  const page=await ctx.newPage();page.setDefaultTimeout(9000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/leonida-house-log/');
+ await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/BurglarVI/');
  const poster=page.getByRole('img',{name:'Official Rockstar Games map of Leonida'});
  await poster.waitFor();
  assert.ok(await poster.evaluate(img=>img.complete && img.naturalWidth===2805));
