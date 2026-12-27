@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Leonida House Log",
   "short_name": "House Log",
-  "description": "Track your GTA VI house jobs area by area.",
+  "description": "Track your GTA VI progress neighborhood by neighborhood.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-const CACHE = 'leonida-house-log-shell-v3';
+const CACHE = 'leonida-house-log-shell-v4';
 const POSTER = 'https://www.rockstargames.com/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg';
 const ART = 'leonida-house-log-atlas-v1';
 const FILES = ['./','./index.html','./style.css','./app.js','./model.js','./atlas.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
