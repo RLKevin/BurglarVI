@@ -2,7 +2,7 @@
 
 An unofficial GTA VI neighborhood tracker built with Svelte 5, Vite, and Leaflet. Choose a region on the atlas to zoom in, then select a neighborhood and mark it cleared. You can also use the list. Pinch or use +/− to zoom, drag to move the map, and tap the zoom level to reset.
 
-The self-contained schematic atlas needs no third-party network requests. Locations are approximate and the markers are not boundaries. Neighborhood progress stays in this browser; the app does not read or overwrite the old house-level data.
+The app displays Rockstar’s Leonida map with interactive neighborhood pins on top. The poster loads directly from Rockstar and is cached after it loads; a bundled schematic keeps the map usable if the poster is unavailable. Pins are approximate locations, not neighborhood boundaries. Neighborhood progress stays in this browser.
 
 ## Develop and verify
 

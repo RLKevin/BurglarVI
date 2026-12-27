@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
+import { poster } from './model.js';
 
 // Precache the exact published bundle, including Vite's content-hashed chunks.
 function offlineShell() {
@@ -23,7 +24,7 @@ function offlineShell() {
         files.push(name);
         hash.update(name).update(readFileSync(`public/${name}`));
       }
-      const template = readFileSync('worker.js', 'utf8');
+      const template = readFileSync('worker.js', 'utf8').replace('__POSTER_URL__',poster);
       const version = hash.update(template).digest('hex').slice(0, 16);
       this.emitFile({ type:'asset', fileName:'sw.js', source:template
         .replace('__BUILD_ID__', version).replace('__FILES__', JSON.stringify(files)) });

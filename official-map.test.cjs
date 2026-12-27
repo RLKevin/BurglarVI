@@ -1,0 +1,23 @@
+const {chromium,devices}=require(`${process.env.TMPDIR}/leonida-qa/node_modules/playwright`);
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch();try{
+ const ctx=await browser.newContext({...devices['iPhone 13']});
+ const page=await ctx.newPage();page.setDefaultTimeout(9000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(process.env.TEST_URL||'http://127.0.0.1:8766/leonida-house-log/');
+ const poster=page.getByRole('img',{name:'Official Rockstar Games map of Leonida'});
+ await poster.waitFor();
+ assert.ok(await poster.evaluate(img=>img.complete && img.naturalWidth===2805));
+ await page.getByRole('button',{name:'Explore Vice-Dale County',exact:true}).tap();
+ await page.getByRole('button',{name:'Select Little Cuba on the map',exact:true}).tap();
+ await page.getByRole('button',{name:'Mark Little Cuba cleared',exact:true}).tap();
+ await page.waitForFunction(async()=>!!navigator.serviceWorker.controller && !!(await caches.match('https://www.rockstargames.com/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg')));
+ await ctx.setOffline(true);await page.reload();
+ await poster.waitFor();
+ await page.getByRole('button',{name:'Explore Vice-Dale County',exact:true}).tap();
+ await page.getByRole('button',{name:'Select Little Cuba on the map',exact:true}).tap();
+ await page.getByRole('button',{name:'Mark Little Cuba not cleared',exact:true}).waitFor();
+ assert.deepEqual(errors,[]);
+ await page.screenshot({path:`${process.env.TMPDIR}/leonida-official-mobile.png`,fullPage:true});
+ console.log('PASS official artwork, tappable neighborhood overlay, and cached official map with saved progress offline');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

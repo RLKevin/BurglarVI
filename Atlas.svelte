@@ -1,15 +1,16 @@
 <script>
   import { onMount } from 'svelte';
   import L from 'leaflet';
-  import { regions, summarize } from './model.js';
+  import { poster, regions, summarize } from './model.js';
 
   let {region, selected, done, onregion, onselect}=$props();
   const base=import.meta.env.BASE_URL;
-  const width=730,height=1000;
+  const width=1000*2805/3840,height=1000;
   const bounds=L.latLngBounds([0,0],[height,width]);
   const at=p=>[height*(1-p.y/100),width*p.x/100];
   let host;
   let ready=$state(false),level=$state(1), tooSmall=$state(false), tooLarge=$state(false);
+  let artwork=$state('loading');
   let map, layer, overviewZoom=0, movedByList=null;
   let previousRegion, built=false;
 
@@ -46,13 +47,32 @@
   }
   onMount(()=>{
     map=L.map(host,{crs:L.CRS.Simple,zoomSnap:.25,zoomDelta:.5,minZoom:-3,maxZoom:2.5,maxBounds:bounds.pad(.2),maxBoundsViscosity:1,zoomControl:false,attributionControl:false,scrollWheelZoom:false,keyboard:true});
-    L.imageOverlay(`${base}atlas.svg`,bounds,{alt:'Schematic map of Leonida'}).addTo(map);
+    const sketch=L.imageOverlay(`${base}atlas.svg`,bounds,{alt:'Schematic map of Leonida',className:'atlas-base'}).addTo(map);
+    const official=new Image();
+    official.alt='Official Rockstar Games map of Leonida';
+    official.referrerPolicy='no-referrer';
+    let active=true;
+    const fallbackLabel=setTimeout(()=>{if(active && artwork==='loading')artwork='fallback';},3500);
+    official.onload=()=>{
+      clearTimeout(fallbackLabel);
+      if(!active)return;
+      if(official.naturalWidth!==2805 || official.naturalHeight!==3840){artwork='fallback';return;}
+      L.imageOverlay(official,bounds,{className:'atlas-official',zIndex:2}).addTo(map);
+      // Remove the schematic from the accessibility tree once the poster replaces it.
+      sketch.getElement()?.setAttribute('aria-hidden','true');
+      artwork='official';
+      if(import.meta.env.PROD && 'serviceWorker' in navigator){
+        navigator.serviceWorker.ready.then(reg=>reg.active?.postMessage({type:'save-official-map'})).catch(()=>{});
+      }
+    };
+    official.onerror=()=>{clearTimeout(fallbackLabel);if(active)artwork='fallback';};
+    official.src=poster;
     layer=L.layerGroup().addTo(map);
     map.fitBounds(bounds,{animate:false});overviewZoom=map.getZoom();map.setMinZoom(overviewZoom);
     map.on('zoomend',syncZoom);map.on('moveend',layoutLabels);syncZoom();ready=true;
     host.setAttribute('aria-label','Interactive map of Leonida');
     const resize=new ResizeObserver(()=>map.invalidateSize({pan:false,animate:false}));resize.observe(host);
-    return ()=>{resize.disconnect();map.remove();};
+    return ()=>{active=false;clearTimeout(fallbackLabel);official.onload=official.onerror=null;resize.disconnect();map.remove();};
   });
 
   $effect(()=>{
@@ -82,7 +102,12 @@
   {#if region}<button type="button" onclick={(e)=>onregion(null,e.detail===0)}>All Leonida</button>{/if}
  </header>
  <div class="mapview" id="mapview" bind:this={host}></div>
- <div class="maptools"><span>Offline atlas · approximate locations<br/><a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Rockstar map reference ↗</a></span>
+ <div class="maptools"><span>
+  {#if artwork==='official'}<a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Rockstar’s Leonida map ↗</a>
+  {:else if artwork==='loading'}Loading Rockstar’s map…
+  {:else}Offline sketch · map unavailable{/if}
+  <br/>{region?'Tap a neighborhood pin':'Tap a region to zoom in'}
+ </span>
   <div class="zoom"><button type="button" disabled={!ready||tooSmall} aria-label="Zoom out" onclick={()=>map.zoomOut()}>−</button><button type="button" aria-label="Reset zoom" onclick={reset}>{Number(level.toFixed(1))}×</button><button type="button" disabled={!ready||tooLarge} aria-label="Zoom in" onclick={()=>map.zoomIn()}>+</button></div>
  </div>
 </section>
