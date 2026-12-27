@@ -14,4 +14,4 @@ The browser checks use Playwright installed at `$TMPDIR/leonida-qa` (`npm instal
 
 Source lives on `main`. Build with `npm ci && npm run build`, then publish **the contents of `dist/`**, including `.nojekyll`, to the root of `gh-pages`. GitHub Pages serves `gh-pages` from `/`. The generated service worker precaches the exact build assets. No browser build step or external runtime dependencies are required.
 
-Map reference: [Rockstar Games: GTA VI media and Leonida map poster](https://www.rockstargames.com/VI/media). See [Geographic coverage and online sources](GEOGRAPHY.md) for what the 152 checkable places cover. Use the region’s Areas & towns, Landmarks, and Water filters; search always looks across all three.
+Map reference: [Rockstar Games: GTA VI media and Leonida map poster](https://www.rockstargames.com/VI/media). See [Geographic coverage and online sources](GEOGRAPHY.md) for what the 152 checkable places cover. Regions open on **All**, with optional Areas & towns, Landmarks, and Water filters. Search always looks across all three.

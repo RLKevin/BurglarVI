@@ -21,7 +21,11 @@ const assert=require('node:assert/strict');
  await page.getByRole('button',{name:/Leaf Links.*Vice-Dale County/}).tap();
  await page.getByRole('heading',{name:'Leaf Links',exact:true}).waitFor();
  await page.getByRole('button',{name:'All Leonida',exact:true}).tap();
- await page.getByRole('button',{name:'Explore Vice-Dale County',exact:true}).tap();
+ const overviewPin=page.getByRole('button',{name:'Explore Vice-Dale County',exact:true});
+ await overviewPin.tap().catch(async error=>{
+  console.error(await overviewPin.evaluate(pin=>{const view=document.querySelector('#mapview');return {pin:pin.getBoundingClientRect().toJSON(),view:view.getBoundingClientRect().toJSON(),img:view.querySelector('.atlas-base').getBoundingClientRect().toJSON(),scroll:[view.scrollLeft,view.scrollTop]};}));
+  throw error;
+ });
  await page.getByRole('button',{name:'Select Leaf Links on the map',exact:true}).tap();
  await page.getByRole('button',{name:'Mark Leaf Links cleared',exact:true}).tap();
  await page.waitForFunction(async()=>!!navigator.serviceWorker.controller && !!(await caches.match('https://www.rockstargames.com/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg')));

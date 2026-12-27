@@ -44,8 +44,9 @@
     })];
     for(const [i,pin] of pins.entries()){
       const [x,y]=anchors[i];
-      const [dx,dy]=offsets.find(([dx,dy])=>taken.every(([u,v])=>Math.hypot(u-x-dx,v-y-dy)>=24)
-        && anchors.every(([u,v],j)=>j<=i || Math.hypot(u-x-dx,v-y-dy)>=18))||offsets[0];
+      const clear=([dx,dy])=>taken.every(([u,v])=>Math.max(Math.abs(u-x-dx),Math.abs(v-y-dy))>=18);
+      const [dx,dy]=offsets.find(([dx,dy])=>clear([dx,dy])
+        && anchors.every(([u,v],j)=>j<=i || Math.hypot(u-x-dx,v-y-dy)>=18))||offsets.find(clear)||offsets[0];
       taken.push([x+dx,y+dy]);
       pin.style.translate=`${dx}px ${dy}px`;
       pin.style.setProperty('--leader-length',`${Math.hypot(dx,dy)}px`);
@@ -62,7 +63,7 @@
     }
   }
   onMount(()=>{
-    map=L.map(host,{crs:L.CRS.Simple,zoomSnap:.25,zoomDelta:.5,minZoom:-3,maxZoom:2.5,maxBounds:bounds.pad(.2),maxBoundsViscosity:1,zoomControl:false,attributionControl:false,scrollWheelZoom:false,keyboard:true});
+    map=L.map(host,{crs:L.CRS.Simple,zoomSnap:.25,zoomDelta:.5,minZoom:-3,maxZoom:2.5,maxBounds:bounds.pad(.2),maxBoundsViscosity:1,zoomControl:false,zoomAnimation:false,attributionControl:false,scrollWheelZoom:false,keyboard:true});
     const sketch=L.imageOverlay(`${base}atlas.svg`,bounds,{alt:'Schematic map of Leonida',className:'atlas-base'}).addTo(map);
     const official=new Image();
     official.alt='Official Rockstar Games map of Leonida';

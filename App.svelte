@@ -8,7 +8,7 @@
  let selection=$state(null), toggleButton=$state(null);
  let installed=$state(false);
  let query=$state('');
- let kind=$state('areas');
+ let kind=$state('all');
  const matches=$derived(searchPlaces(query));
  const filtered=$derived(placesIn(region,kind));
  const summary=$derived(summarize(region?filtered:placesIn(null),done));
@@ -17,7 +17,7 @@
   installed=matchMedia('(display-mode: standalone)').matches||Boolean(navigator.standalone);
  });
  async function pickRegion(value,keyboard){
-  region=value;selected=null;query='';kind='areas';
+  region=value;selected=null;query='';kind='all';
   if(keyboard){await tick();heading?.focus();}
  }
  async function pickPlace(value,keyboard){
@@ -25,7 +25,10 @@
   if(keyboard)toggleButton?.focus();
   else if(matchMedia('(max-width:735px)').matches)selection?.scrollIntoView({block:'nearest'});
  }
- function pickMatch(place,area,keyboard){region=area;query='';kind=place.kind;return pickPlace(place,keyboard);}
+ function pickMatch(place,area,keyboard){
+  if(region?.id!==area.id|| (kind!=='all'&&kind!==place.kind))kind='all';
+  region=area;query='';return pickPlace(place,keyboard);
+ }
  function pickKind(value){kind=value;selected=null;query='';}
  function toggle(){
   const next=new Set(done);if(next.has(selected.id))next.delete(selected.id);else next.add(selected.id);done=next;

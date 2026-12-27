@@ -33,6 +33,16 @@ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
 await page.waitForFunction(x=>document.querySelector('.atlas-base').getBoundingClientRect().left>x+10,beforeDrag);
 await page.getByRole('button',{name:'Reset zoom'}).click();
 await page.getByRole('button',{name:'Explore Vice-Dale County',exact:true}).click();
+const allFilter=page.getByRole('button',{name:'All',exact:true});
+assert.equal(await allFilter.getAttribute('aria-pressed'),'true');
+for(const name of ['Little Cuba','Fleeca Field','Catalan Bay']){
+ await page.getByRole('button',{name:`Select ${name} on the map`,exact:true}).waitFor();
+ await page.locator('#app .places').getByRole('button',{name:`${name} To do`,exact:true}).waitFor();
+}
+await page.getByRole('button',{name:'Landmarks',exact:true}).click();
+assert.equal(await page.getByRole('button',{name:'Select Little Cuba on the map',exact:true}).count(),0);
+await allFilter.click();
+await page.getByRole('button',{name:'Select Little Cuba on the map',exact:true}).waitFor();
 await page.getByRole('button',{name:'Select Little Cuba on the map',exact:true}).click();
 await page.getByRole('heading',{name:'Little Cuba',exact:true}).waitFor();
 await page.getByRole('button',{name:'All Leonida',exact:true}).click();
@@ -41,7 +51,8 @@ assert.ok(await width()>initial);
 await page.getByRole('button',{name:'Select Key Lento on the map',exact:true}).click();
 await page.getByRole('heading',{name:'Key Lento',exact:true}).waitFor();
 await page.getByRole('button',{name:'Mark Key Lento cleared',exact:true}).click();
-assert.match(await page.locator('#progressText').textContent(),/^1 \/ 10$/);
+assert.equal(await allFilter.getAttribute('aria-pressed'),'true');
+assert.match(await page.locator('#progressText').textContent(),/^1 \/ 13$/);
 assert.equal(await page.getByRole('button',{name:/add house|place pin/i}).count(),0);
 assert.equal(await page.evaluate(()=>localStorage.getItem('leonida-house-log.v1')),'original house data');
 await page.evaluate(()=>navigator.serviceWorker.ready);
