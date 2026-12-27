@@ -1,16 +1,3 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101619"><meta name="description" content="Track your GTA VI progress neighborhood by neighborhood."><title>Leonida House Log</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script></head>
-<body><noscript>Turn on JavaScript to use the map.</noscript>
-<header class="bar"><div class="brand"><img src="./icon-192.png" width="40" height="40" alt=""><div><div class="eyebrow">GTA VI · UNOFFICIAL COMPANION</div><h1>Leonida House Log</h1></div></div><button type="button" class="quiet" id="install">Install</button></header>
-<main class="layout">
-<section class="atlas" aria-labelledby="atlas-title"><header class="panelhead"><div><div class="eyebrow">01 / FIELD MAP</div><h2 id="atlas-title">Leonida</h2></div><button id="overview" type="button" hidden>All Leonida</button></header>
-<div class="mapview" id="mapview" aria-label="Interactive Leonida map"><div id="board" class="board"><img id="basemap" draggable="false" alt="Map of Leonida"><div id="mapmarks" class="marks"></div></div></div>
-<div class="maptools"><span id="mapcaption"></span><div class="zoom"><button id="minus" type="button" aria-label="Zoom out">−</button><button id="reset" type="button" aria-label="Reset zoom">1×</button><button id="plus" type="button" aria-label="Zoom in">+</button></div></div>
-</section>
-<section class="roster" aria-labelledby="roster-title"><div class="panelhead"><div><div class="eyebrow">02 / PROGRESS</div><h2 id="roster-title">Neighborhoods</h2></div></div>
-<div class="tracker"><div><strong id="progressText">0 / 0</strong><span> cleared</span></div><progress id="progress" max="1" value="0" aria-label="Neighborhood progress"></progress></div>
-<div id="selection" class="selection" hidden></div><p id="hint" class="hint">Tap an area on the map or in the list to see its neighborhoods.</p>
-<div id="places" class="places"></div><p class="footnote" id="save-status" role="status">Progress stays on this device.</p></section>
-</main>
-<dialog id="install-help"><div class="dialogbody"><header class="dialoghead"><h2>Install the log</h2><button type="button" class="quiet" id="close-install" aria-label="Close install help">×</button></header><p><strong>iPhone / iPad:</strong> open this site in Safari, tap Share, then Add to Home Screen.</p><p><strong>Android / desktop:</strong> open this site in Chrome or Edge, then look for Install app or Add to Home Screen in the browser menu.</p></div></dialog>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101619"><meta name="description" content="Track your GTA VI progress neighborhood by neighborhood."><title>Leonida House Log</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"></head>
+<body><noscript>Turn on JavaScript to use the map.</noscript><div id="app"></div><script type="module" src="/main.js"></script></body></html>
