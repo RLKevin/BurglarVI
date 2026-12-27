@@ -15,13 +15,17 @@ const assert=require('node:assert/strict');
    const detail=await regionPin.evaluate(el=>{const r=el.getBoundingClientRect(),m=document.querySelector('#mapview');return {r:r.toJSON(),map:m.getBoundingClientRect().toJSON(),scroll:[m.scrollLeft,m.scrollTop],hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,200)};});
    console.error(detail);throw error;
   });
-  const pins=page.getByRole('button',{name:/Select .+ on the map/});
-  total+=await pins.count();
-  const misses=await pins.evaluateAll(elements=>elements.filter(e=>{ const r=e.getBoundingClientRect();return !e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}).map(e=>e.getAttribute('aria-label')));
-  assert.deepEqual(misses,[],`Every pin can be tapped in ${name}`);
+  for(const kind of ['Areas & towns','Landmarks','Water']){
+   await page.getByRole('button',{name:kind,exact:true}).tap();
+   await page.locator('#mapview').evaluate(el=>el.scrollIntoView({block:'start'}));
+   const pins=page.getByRole('button',{name:/Select .+ on the map/});
+   total+=await pins.count();
+   const misses=await pins.evaluateAll(elements=>elements.filter(e=>{ const r=e.getBoundingClientRect();return !e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}).map(e=>e.getAttribute('aria-label')));
+   assert.deepEqual(misses,[],`Every ${kind} pin can be tapped in ${name}`);
+  }
   await page.getByRole('button',{name:'All Leonida',exact:true}).tap();
  }
- assert.equal(total,76);
+ assert.equal(total,152);
  await page.getByRole('button',{name:'Explore Vice-Dale County',exact:true}).tap();
  const markers=page.getByRole('button',{name:/Select .+ on the map/});
  assert.ok(await markers.count()>7);

@@ -1,9 +1,9 @@
 <script>
   import { onMount } from 'svelte';
   import L from 'leaflet';
-  import { poster, regions, summarize } from './model.js';
+  import { poster, regions, placesIn, summarize } from './model.js';
 
-  let {region, selected, done, onregion, onselect}=$props();
+  let {region, kind, selected, done, onregion, onselect}=$props();
   const base=import.meta.env.BASE_URL;
   const width=1000*2805/3840,height=1000;
   const bounds=L.latLngBounds([0,0],[height,width]);
@@ -12,7 +12,7 @@
   let ready=$state(false),level=$state(1), tooSmall=$state(false), tooLarge=$state(false);
   let artwork=$state('loading');
   let map, layer, overviewZoom=0, movedByList=null;
-  let previousRegion, built=false;
+  let previousRegion, previousKind, built=false;
 
   function fit(items){
     const coords=L.latLngBounds(items.map(at));
@@ -22,7 +22,7 @@
   }
   function reset(){
     map.stop();
-    if(region)fit(region.places);
+    if(region){const pins=placesIn(region,kind);fit(pins.length?pins:region.places);}
     else map.setView(bounds.getCenter(),overviewZoom,{animate:false,reset:true});
   }
   function syncZoom(){
@@ -38,7 +38,7 @@
     const view=host.getBoundingClientRect();
     const anchors=pins.map(pin=>{const box=pin.parentElement.getBoundingClientRect();return [box.left+16,box.top+16];});
     const taken=[];
-    const offsets=[[0,0],...Array.from({length:24},(_,i)=>{
+    const offsets=[[0,0],...Array.from({length:48},(_,i)=>{
       const distance=8+8*Math.floor(i/8), angle=(i%8)*Math.PI/4;
       return [Math.cos(angle)*distance,Math.sin(angle)*distance];
     })];
@@ -93,9 +93,9 @@
 
   $effect(()=>{
     if(!ready)return;
-    const items=region?.places||regions;
-    const changed=!built||previousRegion!==region;
-    if(changed){built=true;previousRegion=region;reset();}
+    const items=region?placesIn(region,kind):regions;
+    const changed=!built||previousRegion!==region||previousKind!==kind;
+    if(changed){built=true;previousRegion=region;previousKind=kind;reset();}
     layer.clearLayers();
     for(const [index,item] of items.entries()){
       const cleared=region?done.has(item.id):summarize(item.places,done).done===item.places.length;
@@ -122,7 +122,7 @@
   {#if artwork==='official'}<a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Rockstar’s Leonida map ↗</a>
   {:else if artwork==='loading'}Loading Rockstar’s map…
   {:else}Offline sketch · map unavailable{/if}
-  <br/>{region?'Tap a neighborhood pin':'Tap a region to zoom in'}
+  <br/>{region?'Tap a place pin':'Tap a region to zoom in'}
  </span>
   <div class="zoom"><button type="button" disabled={!ready||tooSmall} aria-label="Zoom out" onclick={()=>map.zoomOut()}>−</button><button type="button" aria-label="Reset zoom" onclick={reset}>{Number(level.toFixed(1))}×</button><button type="button" disabled={!ready||tooLarge} aria-label="Zoom in" onclick={()=>map.zoomIn()}>+</button></div>
  </div>

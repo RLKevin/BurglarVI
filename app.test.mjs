@@ -1,6 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {regions, readProgress, summarize} from './model.js';
+import {allPlaces, searchPlaces, placesIn} from './model.js';
+
+test('audited poster inventory is searchable by official names and common variants',()=>{
+ assert.equal(allPlaces.length,152);
+ const match=searchPlaces('cebal palms');
+ assert.equal(match[0].p.name,'Sabal Palms');
+ assert.equal(match[0].r.id,'leonard');
+ assert.equal(match[0].p.kind,'areas');
+ assert.ok(match[0].p.x>70&&match[0].p.x<71&&match[0].p.y>32&&match[0].p.y<33);
+ assert.equal(searchPlaces('VCIA')[0].p.kind,'landmarks');
+ assert.equal(searchPlaces('san malo bay')[0].p.kind,'water');
+ assert.equal(searchPlaces('draken island')[0].p.id,'draper-island');
+ assert.deepEqual([...readProgress('["draken-island","draper-island"]')],['draper-island']);
+ assert.equal(placesIn(null,'areas').length+placesIn(null,'landmarks').length+placesIn(null,'water').length,allPlaces.length);
+});
 
 test('map destinations use unique ids and normalized atlas positions',()=>{
  const places=regions.flatMap(r=>r.places);
