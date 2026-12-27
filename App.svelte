@@ -35,7 +35,7 @@
  }
 </script>
 <svelte:window onbeforeinstallprompt={(event)=>{event.preventDefault();installEvent=event;}} onappinstalled={()=>installed=true}/>
-<header class="bar"><div class="brand"><img src={`${base}icon-192.png`} width="40" height="40" alt=""><div><div class="eyebrow">GTA VI · UNOFFICIAL COMPANION</div><h1>Leonida House Log</h1></div></div>{#if !installed}<button type="button" class="quiet" onclick={install}>Install</button>{/if}</header>
+<header class="bar"><div class="brand"><img src={`${base}andrea-192.png`} width="40" height="40" alt=""><div><div class="eyebrow">GTA VI · UNOFFICIAL COMPANION</div><h1>Leonida House Log</h1></div></div>{#if !installed}<button type="button" class="quiet" onclick={install}>Install</button>{/if}</header>
 <main class="layout">
  <Atlas {region} {selected} {done} onregion={pickRegion} onselect={pickPlace}/>
  <section class="roster" aria-labelledby="roster-title">
